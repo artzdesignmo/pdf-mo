@@ -65,19 +65,6 @@ h1{font-family:"Dela Gothic One","Noto Sans TC",sans-serif;font-size:clamp(30px,
 .dl{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;font-family:inherit;font-size:13px}
 .pro-note{font-size:12.5px;color:var(--mut);text-align:center;margin-top:14px}
 .pro-note button{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:12.5px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
-.modal.show{display:flex}
-.box{background:var(--card);color:var(--ink);border-radius:18px;padding:26px;max-width:420px;width:100%}
-.box h3{font-family:"Dela Gothic One","Noto Sans TC",sans-serif;margin:0 0 8px}
-.box p{color:var(--mut);font-size:13.5px;line-height:1.7;margin:0 0 14px}
-.box input{width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:transparent;color:var(--ink);font-family:inherit}
-.box .row{display:flex;gap:10px;margin-top:12px}
-.box .row button{flex:1;padding:11px;border-radius:99px;cursor:pointer;font-family:inherit;font-weight:700}
-.box .row .a{background:var(--ink);color:var(--bg);border:0}
-.box .row .b{background:transparent;color:var(--ink);border:1px solid var(--line2)}
-.box .msg{font-size:13px;margin-top:10px;min-height:18px}
-.box .msg.err{color:#c0392b}
-.box .msg.ok{color:var(--ok)}
 .foot{margin-top:36px;text-align:center;color:var(--mut);font-size:12px;line-height:1.8}
 .foot a{color:var(--ink)}
 @media(max-width:640px){.levels{grid-template-columns:1fr}.main{padding:20px 16px 40px}.topbar{padding:12px 16px}}
@@ -107,25 +94,17 @@ h1{font-family:"Dela Gothic One","Noto Sans TC",sans-serif;font-size:clamp(30px,
 <div class="actions"><button class="btn outline" id="cancelBtn" data-i18n="cancel">Cancel</button><button class="btn solid" id="goBtn" disabled data-i18n="compress">Compress</button></div>
 <div class="pro-note" id="proNote"></div>
 <div class="queue" id="queue"></div>
-<p class="foot"><span data-i18n="foot1">PDF · an Mountain Grey Lab tool · files are processed locally in your browser, nothing is uploaded.</span><br><span data-i18n="foot2">Compression concept inspired by pdfcpu — this tool is an independent browser implementation. Every mode preserves the original content; images it cannot safely recompress are left untouched.</span></p>
+<p class="foot"><span data-i18n="foot1">PDF · a Mountain Grey Lab tool · files are processed locally in your browser, nothing is uploaded.</span><br><span data-i18n="foot2">Compression concept inspired by pdfcpu — this tool is an independent browser implementation. Every mode preserves the original content; images it cannot safely recompress are left untouched.</span></p>
 </div>
-<div class="modal" id="proModal"><div class="box">
-<h3 data-i18n="proT">MGL Pro — Batch compress</h3>
-<p data-i18n="proD">Batch compress lets you drop many PDFs at once and compress them all. Enter your Pro key once — it unlocks Pro on every Mountain Grey Lab tool.</p>
-<input id="proKey" placeholder="OX1-XXXXXXXX-XXXXXXXX" autocomplete="off">
-<div class="row"><button class="a" id="proUnlock" data-i18n="unlock">Unlock</button><button class="b" id="proClose" data-i18n="close">Close</button></div>
-<div class="msg" id="proMsg"></div>
-<p style="margin-top:14px"><a href="https://buymeacoffee.com/whynotartmoney" target="_blank" rel="noopener" data-i18n="getkey">Get a Pro key →</a></p>
-</div></div>
 <script>
 const $=s=>document.querySelector(s);
 const LEVELS={high:{maxDim:1200,q:0.60,f:0.12},medium:{maxDim:1800,q:0.80,f:0.30},low:{maxDim:2400,q:0.90,f:0.55}};
 const I18N={
-en:{title:"Compress PDF",addfiles:"Add files",sub:"Content always preserved — text, images and layout stay exactly as they were. Processed locally, nothing is uploaded.",drop:"Drop PDF here or click to select",dropnote:"Drag anywhere on this page · Free: one file at a time · Batch is a Pro feature",lvlabel:"Select compression level:",cancel:"Cancel",compress:"Compress",proT:"MGL Pro — Batch compress",proD:"Batch compress lets you drop many PDFs at once and compress them all. Enter your Pro key once — it unlocks Pro on every Mountain Grey Lab tool.",unlock:"Unlock",close:"Close",getkey:"Get a Pro key →",foot1:"PDF · an Mountain Grey Lab tool · files are processed locally in your browser, nothing is uploaded.",foot2:"Compression concept inspired by pdfcpu — this tool is an independent browser implementation. Every mode preserves the original content; images it cannot safely recompress are left untouched.",lvlHigh:"High",lvlMed:"Medium",lvlLow:"Low",dHigh:"Smallest size, standard quality",dMed:"Medium size, better quality",dLow:"Larger size, highest quality",tagBest:"Best compression",est:"Estimated",estimating:"Estimating sizes in the background…",estFail:"Estimate unavailable — you can compress directly.",pages:"pages",images:"images",waiting:"Waiting",loading:"Loading file (large files take longer)…",recompressing:"Recompressing images",saving:"Writing output…",verifying:"Verifying…",done:"Done",error:"Failed",cancelled:"Cancelled",fallback:"Original kept — output did not pass verification",proOn:"Pro unlocked — batch enabled",proOff:"Batch compress is a Pro feature",unlockBtn:"Unlock Pro",encErr:"This PDF is encrypted or cannot be read",elapsed:"elapsed",remaining:"remaining about",sec:"s"},
-zh:{title:"壓縮 PDF",addfiles:"加入檔案",sub:"內容一定保留 — 文字、圖片、排版原封不動。全程本地處理，唔會上傳。",drop:"拖 PDF 入嚟，或撳呢度選擇",dropnote:"成版都拖得 · 免費：一次一個檔案 · 批量處理係 Pro 功能",lvlabel:"選擇壓縮程度：",cancel:"取消",compress:"開始壓縮",proT:"MGL Pro — 批量壓縮",proD:"批量壓縮可以一次拖入多個 PDF 全部壓晒。輸入一次 Pro key，成個 Mountain Grey Lab 系列工具都解鎖。",unlock:"解鎖",close:"關閉",getkey:"攞 Pro key →",foot1:"PDF · Mountain Grey Lab 工具 · 檔案喺你瀏覽器本地處理，唔會上傳。",foot2:"壓縮概念參考 pdfcpu — 本工具為獨立嘅瀏覽器實現。所有模式都保留原有內容；唔能夠安全重壓嘅圖片會原樣保留。",lvlHigh:"高",lvlMed:"中",lvlLow:"低",dHigh:"檔案最細，畫質標準",dMed:"大細適中，畫質較好",dLow:"檔案較大，畫質最高",tagBest:"壓縮效果最好",est:"預估約",estimating:"背景估算緊預估大細…",estFail:"預估未能完成，可直接壓縮。",pages:"頁",images:"張圖片",waiting:"等緊",loading:"載入檔案中（大檔需時較長）…",recompressing:"重壓圖片中",saving:"寫出檔案中…",verifying:"驗證中…",done:"完成",error:"失敗",cancelled:"已取消",fallback:"已保留原檔 — 成品驗證未通過",proOn:"Pro 已解鎖 — 可以批量處理",proOff:"批量壓縮係 Pro 功能",unlockBtn:"解鎖 Pro",encErr:"此 PDF 已加密或無法讀取",elapsed:"已用",remaining:"預計剩餘約",sec:"秒"}};
+en:{title:"Compress PDF",addfiles:"Add files",sub:"Content always preserved — text, images and layout stay exactly as they were. Processed locally, nothing is uploaded.",drop:"Drop PDF here or click to select",dropnote:"Drag anywhere on this page · Free: one file at a time, High level · Batch & more levels are Pro",lvlabel:"Select compression level:",cancel:"Cancel",compress:"Compress",foot1:"PDF · a Mountain Grey Lab tool · files are processed locally in your browser, nothing is uploaded.",foot2:"Compression concept inspired by pdfcpu — this tool is an independent browser implementation. Every mode preserves the original content; images it cannot safely recompress are left untouched.",lvlHigh:"High",lvlMed:"Medium",lvlLow:"Low",dHigh:"Smallest size, standard quality",dMed:"Medium size, better quality",dLow:"Larger size, highest quality",tagBest:"Best compression",est:"Estimated",estimating:"Estimating sizes in the background…",estFail:"Estimate unavailable — you can compress directly.",pages:"pages",images:"images",waiting:"Waiting",loading:"Loading file (large files take longer)…",recompressing:"Recompressing images",saving:"Writing output…",verifying:"Verifying…",done:"Done",error:"Failed",cancelled:"Cancelled",fallback:"Original kept — output did not pass verification",proOn:"Pro unlocked — all features enabled",proOff:"Batch compress, Medium/Low levels, estimates & result details are Pro features",unlockBtn:"Unlock Pro",encErr:"This PDF is encrypted or cannot be read",elapsed:"elapsed",remaining:"remaining about",sec:"s"},
+zh:{title:"壓縮 PDF",addfiles:"加入檔案",sub:"內容一定保留 — 文字、圖片、排版原封不動。全程本地處理，唔會上傳。",drop:"拖 PDF 入嚟，或撳呢度選擇",dropnote:"成版都拖得 · 免費：一次一個檔案、高程度 · 批量同更多程度係 Pro 功能",lvlabel:"選擇壓縮程度：",cancel:"取消",compress:"開始壓縮",foot1:"PDF · Mountain Grey Lab 工具 · 檔案喺你瀏覽器本地處理，唔會上傳。",foot2:"壓縮概念參考 pdfcpu — 本工具為獨立嘅瀏覽器實現。所有模式都保留原有內容；唔能夠安全重壓嘅圖片會原樣保留。",lvlHigh:"高",lvlMed:"中",lvlLow:"低",dHigh:"檔案最細，畫質標準",dMed:"大細適中，畫質較好",dLow:"檔案較大，畫質最高",tagBest:"壓縮效果最好",est:"預估約",estimating:"背景估算緊預估大細…",estFail:"預估未能完成，可直接壓縮。",pages:"頁",images:"張圖片",waiting:"等緊",loading:"載入檔案中（大檔需時較長）…",recompressing:"重壓圖片中",saving:"寫出檔案中…",verifying:"驗證中…",done:"完成",error:"失敗",cancelled:"已取消",fallback:"已保留原檔 — 成品驗證未通過",proOn:"Pro 已解鎖 — 全部功能可用",proOff:"批量壓縮、中／低程度、預估同結果明細係 Pro 功能",unlockBtn:"解鎖 Pro",encErr:"此 PDF 已加密或無法讀取",elapsed:"已用",remaining:"預計剩餘約",sec:"秒"}};
 let lang=localStorage.getItem('pdf-mo-lang')||'en';
 let level='high';
-let pro=localStorage.getItem('openx-pro-ok')==='1';
+const isPro=()=>!!(window.MGLPro&&MGLPro.isPro());
 let queue=[];
 let estWorker=null,estTimer=null,cancelFlag=false,tickTimer=null;
 function fmt(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB';}
@@ -139,12 +118,15 @@ function setTheme(t){document.body.dataset.theme=t;localStorage.setItem('pdf-mo-
 thBtns.forEach(b=>b.onclick=()=>setTheme(b.dataset.th));
 lgBtns.forEach(b=>b.onclick=()=>setLang(b.dataset.lg));
 setTheme(localStorage.getItem('pdf-mo-theme')||'silver');
-function renderNote(){const n=$('#proNote');n.innerHTML=pro?I18N[lang].proOn:I18N[lang].proOff+' · <button id="openPro">'+I18N[lang].unlockBtn+'</button>';
-const b=$('#openPro');if(b)b.onclick=()=>$('#proModal').classList.add('show');}
+function renderNote(){const n=$('#proNote');n.innerHTML=isPro()?I18N[lang].proOn:I18N[lang].proOff+' · <button id="openPro">'+I18N[lang].unlockBtn+'</button>';
+const b=$('#openPro');if(b)b.onclick=()=>MGLPro.open();}
 function estFor(q,lv){if(!q.analyzed||q.estSkipped)return '—';const other=q.orig-q.imgBytes;const elig=q.eligibleBytes!=null?q.eligibleBytes:q.imgBytes;return fmt(Math.round(other*0.98+elig*LEVELS[lv].f+(q.imgBytes-elig)));}
 function renderLevels(){$('#levels').innerHTML=['high','medium','low'].map(lv=>{const L=I18N[lang];const nm=lv==='high'?L.lvlHigh:lv==='medium'?L.lvlMed:L.lvlLow;const d=lv==='high'?L.dHigh:lv==='medium'?L.dMed:L.dLow;
-return '<button class="lv'+(level===lv?' sel':'')+'" data-lv="'+lv+'">'+(lv==='high'?'<span class="tag">'+L.tagBest+'</span>':'')+'<span class="dot"></span><b>'+nm+'</b><p>'+d+'</p><div class="est">'+L.est+' '+(queue[0]?estFor(queue[0],lv):'—')+'</div></button>';}).join('');
-document.querySelectorAll('#levels .lv').forEach(b=>b.onclick=()=>{level=b.dataset.lv;renderLevels();});}
+const tag=lv==='high'?'<span class="tag">'+L.tagBest+'</span>':(!isPro()?'<span class="tag">Pro</span>':'');
+const est=isPro()?L.est+' '+(queue[0]?estFor(queue[0],lv):'—'):L.est+' · Pro';
+return '<button class="lv'+(level===lv?' sel':'')+'" data-lv="'+lv+'">'+tag+'<span class="dot"></span><b>'+nm+'</b><p>'+d+'</p><div class="est">'+est+'</div></button>';}).join('');
+document.querySelectorAll('#levels .lv').forEach(b=>b.onclick=()=>{const lv=b.dataset.lv;
+if(lv==='high'){level=lv;renderLevels();}else MGLPro.needPro(()=>{level=lv;renderLevels();});});}
 function renderFileCard(){const c=$('#fileCard');if(!queue.length){c.innerHTML='';return;}
 const q=queue[0];c.innerHTML='<div class="filecard"><div style="width:56px;height:74px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:\'Dela Gothic One\',sans-serif;font-size:13px;color:var(--accent)">PDF</div><div style="flex:1"><div class="nm">'+esc(q.file.name)+'</div><div class="meta">PDF · '+fmt(q.orig)+(q.analyzed?' · '+q.pages+' '+I18N[lang].pages+' · '+q.imgCount+' '+I18N[lang].images:'')+'</div></div><button class="x" onclick="rmFile()">×</button></div>';}
 window.rmFile=()=>{stopEstimator();queue=[];renderFileCard();renderQueue();renderLevels();$('#goBtn').disabled=true;$('#ana').textContent='';};
@@ -152,7 +134,7 @@ function stageText(q){const L=I18N[lang];if(q.status!=='working')return '';
 let t=q.stage||'';if(q.elapsed!=null)t+=' · '+L.elapsed+' '+q.elapsed+L.sec;
 if(q.remaining!=null)t+=' · '+L.remaining+' '+q.remaining+L.sec;return t;}
 function renderQueue(){$('#queue').innerHTML=queue.map((q,i)=>{let st,cls='';
-if(q.status==='done'){st=I18N[lang].done+' · '+fmt(q.orig)+' → '+fmt(q.new)+' <span class="save">'+q.save+'%</span>';if(q.fallback){st+=' <span class="warn">· '+I18N[lang].fallback+'</span>';}if(q.breakdown){st+='<br>'+q.breakdown;}}
+if(q.status==='done'){st=I18N[lang].done+' · '+fmt(q.orig)+' → '+fmt(q.new)+' <span class="save">'+q.save+'%</span>';if(q.fallback){st+=' <span class="warn">· '+I18N[lang].fallback+'</span>';}if(q.breakdown&&isPro()){st+='<br>'+q.breakdown;}}
 else if(q.status==='working')st=stageText(q);
 else if(q.status==='error')st=I18N[lang].error+': '+q.err;
 else if(q.status==='cancelled')st=I18N[lang].cancelled;
@@ -172,11 +154,13 @@ estWorker.onerror=()=>{stopEstimator();if(queue[0]===q){q.estSkipped=true;$('#an
 estWorker.postMessage({file:q.file});}
 catch(e){q.estSkipped=true;$('#ana').textContent=I18N[lang].estFail;renderLevels();}}
 async function addFiles(list){let arr=[...list].filter(f=>/\.pdf$/i.test(f.name));if(!arr.length)return;
-if(!pro&&arr.length>1){arr=arr.slice(0,1);$('#proModal').classList.add('show');}
+if(!isPro()){const room=Math.max(0,1-queue.length);
+if(arr.length>room){arr=arr.slice(0,room);MGLPro.open();}
+if(!arr.length)return;}
 stopEstimator();
 queue=queue.concat(arr.map(f=>({file:f,status:'waiting',orig:f.size,pct:0,analyzed:false})));
 renderFileCard();renderQueue();renderLevels();$('#goBtn').disabled=false;
-if(queue.length===1)startEstimator(queue[0]);}
+if(queue.length===1&&isPro())startEstimator(queue[0]);}
 async function decodeJpeg(raw){try{return await createImageBitmap(new Blob([raw],{type:'image/jpeg'}));}
 catch(e){return await new Promise((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(new Blob([raw],{type:'image/jpeg'}));});}}
 function classifyImage(d){
@@ -302,7 +286,7 @@ let parts=[];for(const k in st.skipped)if(st.skipped[k])parts.push((R[k]||k)+' '
 let s=(zh?'壓咗 ':'Compressed ')+st.done+(zh?' 張':'');
 if(st.skippedTotal)s+=(zh?'，跳過 ':'，skipped ')+st.skippedTotal+(zh?' 張（':' (')+parts.join(' · ')+(zh?'）':'');
 return s;}
-$('#goBtn').onclick=async()=>{stopEstimator();cancelFlag=false;$('#goBtn').disabled=true;
+$('#goBtn').onclick=async()=>{stopEstimator();cancelFlag=false;if(!isPro()&&level!=='high'){level='high';renderLevels();}$('#goBtn').disabled=true;
 const jobs=[...queue];
 for(let i=0;i<jobs.length;i++){const q=jobs[i];if(q.status==='done'||q.status==='error')continue;
 q.status='working';q.pct=2;q.elapsed=0;q.remaining=null;q.stage=I18N[lang].loading;renderQueue();
@@ -336,19 +320,132 @@ $('#file').onchange=e=>{addFiles(e.target.files);e.target.value='';};
 document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('dragging');});
 document.addEventListener('dragleave',e=>{if(e.clientX===0&&e.clientY===0)document.body.classList.remove('dragging');});
 document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('dragging');addFiles(e.dataTransfer.files);});
-$('#proClose').onclick=()=>$('#proModal').classList.remove('show');
-$('#proModal').onclick=e=>{if(e.target.id==='proModal')e.target.classList.remove('show');};
-$('#proUnlock').onclick=async()=>{const key=$('#proKey').value.trim();const msg=$('#proMsg');
-if(!key){msg.textContent='';return;}
-msg.textContent='…';msg.className='msg';
-try{const r=await fetch('https://openx-mo.vercel.app/api/pro/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
-const d=await r.json();
-if(d.valid){localStorage.setItem('openx-pro',key);localStorage.setItem('openx-pro-ok','1');pro=true;
-msg.textContent=lang==='zh'?'已解鎖！':'Unlocked!';msg.className='msg ok';renderNote();renderQueue();
-setTimeout(()=>$('#proModal').classList.remove('show'),900);}
-else{msg.textContent=lang==='zh'?'Key 不正確，請再試。':'Invalid key, please try again.';msg.className='msg err';}}
-catch(e){msg.textContent=lang==='zh'?'驗證失敗，請檢查網絡再試。':'Validation failed, please check your connection.';msg.className='msg err';}};
 setLang(lang);renderNote();renderLevels();
-
+document.addEventListener('DOMContentLoaded',()=>{
+ MGLPro.setFeatures(
+  ['Batch compress (many PDFs at once)','Medium compression level','Low compression level','Analysis & size estimates','Detailed result breakdown'],
+  ['批量壓縮（一次多個 PDF）','中壓縮程度','低壓縮程度','分析與預估大細','詳細結果明細']);
+ MGLPro.onChange(()=>{renderNote();renderLevels();renderQueue();renderFileCard();
+  if(isPro()&&queue.length===1&&!queue[0].analyzed&&!queue[0].estSkipped)startEstimator(queue[0]);});
+ MGLPro.init();
+});
+</script>
+<!-- ===== MGL Pro (standard module, paste before </body>) ===== -->
+<style>
+#mglProOverlay{position:fixed;inset:0;background:rgba(20,22,26,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+#mglProOverlay.open{display:flex}
+#mglProCard{background:var(--panel,#fff);color:var(--ink,#1c1e22);border:1px solid var(--line,#d8dbe0);border-radius:16px;max-width:420px;width:100%;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:inherit;position:relative}
+#mglProCard h2{margin:0 0 6px;font-size:22px}
+#mglProCard .mgl-sub{margin:0 0 14px;opacity:.75;font-size:14px;line-height:1.5}
+#mglProCard ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.65}
+#mglProCard .mgl-prices{display:flex;gap:8px;margin:0 0 14px}
+#mglProCard .mgl-price{flex:1;border:1px solid var(--line,#d8dbe0);border-radius:10px;padding:10px 6px;text-align:center;font-size:13px}
+#mglProCard .mgl-price b{display:block;font-size:16px}
+#mglProCard .mgl-buy{display:block;width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink,#1c1e22);color:var(--panel,#fff);font-size:15px;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#mglProCard .mgl-keyrow{display:flex;gap:8px;margin-top:14px}
+#mglProCard input{flex:1;padding:10px;border:1px solid var(--line,#d8dbe0);border-radius:10px;font-size:14px;background:transparent;color:inherit;min-width:0}
+#mglProCard .mgl-unlock{padding:10px 16px;border:1px solid var(--line,#d8dbe0);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font-size:14px}
+#mglProCard .mgl-msg{min-height:18px;font-size:13px;margin-top:8px;opacity:.8}
+#mglProCard .mgl-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:20px;cursor:pointer;color:inherit;opacity:.6}
+</style>
+<div id="mglProOverlay" role="dialog" aria-modal="true">
+  <div id="mglProCard">
+    <button class="mgl-close" id="mglProClose" aria-label="Close">×</button>
+    <h2>MGL Pro</h2>
+    <p class="mgl-sub" id="mglProSub"></p>
+    <ul id="mglProFeatures"></ul>
+    <div class="mgl-prices">
+      <div class="mgl-price"><b>US$9.99</b><span data-mgl="perMonth"></span></div>
+      <div class="mgl-price"><b>US$88</b><span data-mgl="perYear"></span></div>
+      <div class="mgl-price"><b>US$166</b><span data-mgl="lifetime"></span></div>
+    </div>
+    <a class="mgl-buy" id="mglProBuy" href="https://openx-mo.vercel.app/pricing.html" target="_blank" rel="noopener"></a>
+    <div class="mgl-keyrow">
+      <input id="mglProKey" type="text" autocomplete="off" spellcheck="false">
+      <button class="mgl-unlock" id="mglProUnlock"></button>
+    </div>
+    <div class="mgl-msg" id="mglProMsg"></div>
+  </div>
+</div>
+<script>
+window.MGLPro = (function () {
+  var VALIDATE = 'https://openx-mo.vercel.app/api/pro/validate';
+  var KEY = 'mgl-pro-key', TS = 'mgl-pro-validated-at';
+  var pro = false, listeners = [], features = { en: [], zh: [] };
+  var T = {
+    en: { sub: 'One key unlocks Pro in every Mountain Grey Lab tool. Enter the same key in each tool to unlock it there.',
+      perMonth: '/ month', perYear: '/ year', lifetime: 'lifetime', buy: 'Get MGL Pro',
+      keyPh: 'Paste your Pro key', unlock: 'Unlock', checking: 'Checking…',
+      ok: 'Unlocked. Thank you!', bad: 'That key did not validate. Check it and try again.',
+      offline: 'Could not reach the validation server. Try again when online.' },
+    zh: { sub: '一條 key 解鎖所有 Mountain Grey Lab 工具嘅 Pro。喺每個工具輸入同一條 key 即可解鎖。',
+      perMonth: '/ 月', perYear: '/ 年', lifetime: '終身', buy: '購買 MGL Pro',
+      keyPh: '貼上你嘅 Pro key', unlock: '解鎖', checking: '驗證中…',
+      ok: '已解鎖，多謝支持！', bad: '呢條 key 驗證唔到，檢查後再試。',
+      offline: '連唔到驗證伺服器，上線後再試。' }
+  };
+  function lang() {
+    try { var l = localStorage.getItem('openx-lang'); if (l === 'zh' || l === 'en') return l; } catch (e) {}
+    return (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  function storedKey() {
+    try { return localStorage.getItem(KEY) || localStorage.getItem('openx-pro') || ''; } catch (e) { return ''; }
+  }
+  function setPro(v) {
+    if (pro !== v) { pro = v; listeners.forEach(function (f) { try { f(pro); } catch (e) {} }); }
+  }
+  function validate(key) {
+    return fetch(VALIDATE, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: key }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return !!(d && d.valid); });
+  }
+  function saveKey(k) {
+    try { localStorage.setItem(KEY, k); localStorage.setItem(TS, String(Date.now())); } catch (e) {}
+  }
+  function init() {
+    var k = storedKey(); if (!k) return;
+    var ts = 0; try { ts = +localStorage.getItem(TS) || 0; } catch (e) {}
+    if (Date.now() - ts < 24 * 3600 * 1000) { setPro(true); return; }
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); }
+      else { try { localStorage.removeItem(KEY); localStorage.removeItem(TS); } catch (e) {} setPro(false); }
+    }).catch(function () { setPro(true); }); // offline grace for an existing key
+  }
+  function render() {
+    var t = T[lang()];
+    document.getElementById('mglProSub').textContent = t.sub;
+    document.querySelectorAll('[data-mgl]').forEach(function (el) { el.textContent = t[el.getAttribute('data-mgl')]; });
+    document.getElementById('mglProBuy').textContent = t.buy;
+    document.getElementById('mglProKey').placeholder = t.keyPh;
+    document.getElementById('mglProUnlock').textContent = t.unlock;
+    var ul = document.getElementById('mglProFeatures'); ul.innerHTML = '';
+    (features[lang()] || []).forEach(function (f) {
+      var li = document.createElement('li'); li.textContent = f; ul.appendChild(li);
+    });
+  }
+  function open() { render(); document.getElementById('mglProOverlay').classList.add('open'); }
+  function close() { document.getElementById('mglProOverlay').classList.remove('open'); }
+  document.getElementById('mglProClose').addEventListener('click', close);
+  document.getElementById('mglProOverlay').addEventListener('click', function (e) { if (e.target === this) close(); });
+  document.getElementById('mglProUnlock').addEventListener('click', function () {
+    var t = T[lang()], msg = document.getElementById('mglProMsg');
+    var k = document.getElementById('mglProKey').value.trim();
+    if (!k) return;
+    msg.textContent = t.checking;
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); msg.textContent = t.ok; setTimeout(close, 700); }
+      else msg.textContent = t.bad;
+    }).catch(function () { msg.textContent = t.offline; });
+  });
+  return {
+    init: init,
+    isPro: function () { return pro; },
+    onChange: function (f) { listeners.push(f); },
+    setFeatures: function (en, zh) { features = { en: en || [], zh: zh || en || [] }; },
+    open: open,
+    needPro: function (fn) { if (pro) { if (fn) fn(); return true; } open(); return false; }
+  };
+})();
 </script>
 </body></html>
